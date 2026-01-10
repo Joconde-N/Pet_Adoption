@@ -68,17 +68,15 @@ document.addEventListener('DOMContentLoaded', function() {
             return true;
         }
 
-        // Add event listeners for live feedback on each input field
         usernameInput.addEventListener('input', validateUsername);
         emailInput.addEventListener('input', validateEmail);
         passwordInput.addEventListener('input', function() {
             validatePassword();
-            validateConfirmPassword(); // Also check confirm password when password changes
+            validateConfirmPassword(); 
         });
         confirmPasswordInput.addEventListener('input', validateConfirmPassword);
 
 
-        // Final validation on form submit
         registrationForm.addEventListener('submit', function(event) {
             const isUsernameValid = validateUsername();
             const isEmailValid = validateEmail();
@@ -86,7 +84,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const isConfirmPasswordValid = validateConfirmPassword();
 
             if (!isUsernameValid || !isEmailValid || !isPasswordValid || !isConfirmPasswordValid) {
-                event.preventDefault(); // Stop form submission if any validation fails
+                event.preventDefault(); 
             }
         });
     }
@@ -148,13 +146,13 @@ document.addEventListener('DOMContentLoaded', function() {
             return true;
         }
 
-        // Add event listeners for live feedback on each input field
+        
         nameInput.addEventListener('input', validateContactName);
         emailInput.addEventListener('input', validateContactEmail);
         subjectInput.addEventListener('input', validateSubject);
         messageInput.addEventListener('input', validateContactMessage);
 
-        // Final validation on form submit
+       
         contactForm.addEventListener('submit', function(event) {
             const isNameValid = validateContactName();
             const isEmailValid = validateContactEmail();
@@ -162,7 +160,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const isMessageValid = validateContactMessage();
 
             if (!isNameValid || !isEmailValid || !isSubjectValid || !isMessageValid) {
-                event.preventDefault(); // Stop form submission if any validation fails
+                event.preventDefault(); 
             }
         });
     }
@@ -231,7 +229,6 @@ document.addEventListener('DOMContentLoaded', function() {
             return true;
         }
 
-        // Add event listeners for live feedback on each input field
         applicantNameInput.addEventListener('input', validateApplicantName);
         applicantEmailInput.addEventListener('input', validateApplicantEmail);
         applicantPhoneInput.addEventListener('input', validateApplicantPhone);

@@ -26,13 +26,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if (empty($errors)) {
         try {
-            // 1. Save message to database
+            //Save message to database
             $stmt = $pdo->prepare("INSERT INTO contact_messages (sender_name, sender_email, subject, message) VALUES (?, ?, ?, ?)");
             if ($stmt->execute([$sender_name, $sender_email, $subject, $message_content])) {
                 $_SESSION['success_message'] = "Your message has been sent successfully! We will get back to you soon.";
 
-                // 2. Attempt to send email to admin
-                $admin_email = "admin@petadopt.com"; // **IMPORTANT: Change this to your actual admin email**
+                //Attempt to send email to admin
+                $admin_email = "jocpinky04@gmail.com"; 
                 $email_subject = "New Contact Message from PetAdopt: " . $subject;
                 $email_body = "
                     <h2>New Contact Form Submission</h2>
@@ -44,16 +44,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ";
                 $headers = "MIME-Version: 1.0" . "\r\n";
                 $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
-                $headers .= "From: PetAdopt Contact <no-reply@petadopt.com>" . "\r\n"; // Sender visible to admin
-                $headers .= "Reply-To: " . $sender_email . "\r\n"; // So admin can reply directly to user
+                $headers .= "From: PetAdopt Contact <no-reply@petadopt.com>" . "\r\n"; 
+                $headers .= "Reply-To: " . $sender_email . "\r\n"; 
 
-                // The mail() function requires a configured mail server (e.g., Sendmail, Postfix, or SMTP settings in php.ini)
-                // If mail() fails silently, check your PHP error logs and server mail configuration.
-                // For local development, mail() often doesn't work out-of-the-box.
-                // You might need to use a library like PHPMailer for more robust email sending.
                 if (!mail($admin_email, $email_subject, $email_body, $headers)) {
                     error_log("Failed to send admin email for contact form from: " . $sender_email);
-                    // Optionally, you could set an internal error message for admin, but not show to user
+                    
                 }
 
             } else {
@@ -65,11 +61,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 
-    // Redirect back to the contact page
     header("Location:contact.php");
     exit();
 } else {
-    // If accessed directly without POST request
     header("Location:contact.php");
     exit();
 }

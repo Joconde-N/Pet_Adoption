@@ -5,20 +5,19 @@ require_once 'db_connect.php';
 $message = '';
 $message_type = '';
 
-// Check for success or error messages from other pages (e.g., register_process.php)
 if (isset($_SESSION['success_message'])) {
     $message = $_SESSION['success_message'];
     $message_type = 'success';
-    unset($_SESSION['success_message']); // Clear the message after displaying
+    unset($_SESSION['success_message']); 
 } elseif (isset($_SESSION['error_message'])) {
     $message = $_SESSION['error_message'];
     $message_type = 'error';
-    unset($_SESSION['error_message']); // Clear the message after displaying
+    unset($_SESSION['error_message']); 
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = htmlspecialchars(trim($_POST['email']));
-    $password = $_POST['password']; // Raw password for verification
+    $password = $_POST['password']; 
 
     if (empty($email) || empty($password)) {
         $message = "Please enter both email and password.";
@@ -30,22 +29,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $user = $stmt->fetch();
 
             if ($user && password_verify($password, $user['password_hash'])) {
-                // Login successful
                 $_SESSION['user_id'] = $user['id'];
                 $_SESSION['username'] = $user['username'];
                 $_SESSION['user_role'] = $user['role'];
                 $_SESSION['loggedin'] = true;
 
-                // Check if a redirect URL was provided in the GET parameters
                 if ($user['role'] === 'admin') {
                     header("Location: admin_dashboard.php");
                     exit();
                 } else {
-                    // Redirect regular users to the homepage or a default page
                     header("Location: pets.php"); 
                     exit();
                 }
-                // ******************************************************
                  } else {
                  $message = "Invalid email or password.";
                 $message_type = 'error';

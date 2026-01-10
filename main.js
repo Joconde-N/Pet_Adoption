@@ -3,14 +3,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const featuredPetGrid = document.getElementById('featuredPetGrid');
 
     if (featuredPetGrid) {
-        // For now, let's simulate some pets
         const dummyFeaturedPets = [
             { name: 'Max', type: 'Dog', age: 'Adult', breed: 'Labrador', description: 'Very friendly and loves walks!', photo_url: 'images/max.jpg' },
             { name: 'Luna', type: 'Cat', age: 'Young', breed: 'Maine Coon', description: 'Curious and playful, loves toys.', photo_url: 'images/luna.jpg' },
             { name: 'Coco', 'type': 'Bird', age: 'Adult', breed: 'Cockatiel', description: 'Sings beautifully and enjoys company.', photo_url: 'images/coco.jpg' }
         ];
 
-        // Clear loading message
         featuredPetGrid.innerHTML = '';
 
         dummyFeaturedPets.forEach(pet => {
@@ -30,17 +28,14 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Example of a simple hover effect for nav links (already done with pure CSS in style.css, but for JS interactivity)
     const navLinks = document.querySelectorAll('.main-nav ul li a');
     navLinks.forEach(link => {
         link.addEventListener('mouseenter', () => {
-            // Add a class for JS-driven effects if needed
         });
         link.addEventListener('mouseleave', () => {
-            // Remove class
         });
     });
-    // Toggle mobile navigation menu
+
     const navToggle = document.querySelector('.nav-toggle');
     const mainNav = document.querySelector('.main-nav');
 
@@ -49,7 +44,6 @@ document.addEventListener('DOMContentLoaded', function() {
             mainNav.classList.toggle('active');
         });
 
-        // Close menu when a link is clicked
         const navLinks = mainNav.querySelectorAll('a');
         navLinks.forEach(link => {
             link.addEventListener('click', () => {
@@ -77,12 +71,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         slides[currentSlide].classList.add('active');
-        setInterval(showSlide, 5000); // 5000ms = 5 seconds
+        setInterval(showSlide, 5000); 
     }
 
     const heroSection = document.querySelector('.hero-section');
     if (heroSection) {
         startSlideshow();
     }
-    // You can add more interactive elements here, like image sliders, dynamic content loading, etc.
+    
 });

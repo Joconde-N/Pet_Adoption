@@ -55,13 +55,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } else {
         $_SESSION['error_message'] = implode('<br>', $errors);
     }
-    
-    // Redirect back to this page (Post/Redirect/Get pattern)
+ 
     header("Location: adopt_request.php?pet_id=" . $pet_id);
     exit();
 }
 
-// Check if a pet_id is provided in the URL (for initial page load)
 if (isset($_GET['pet_id']) && is_numeric($_GET['pet_id'])) {
     $pet_id = $_GET['pet_id'];
     try {

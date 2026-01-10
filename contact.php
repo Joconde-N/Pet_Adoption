@@ -1,5 +1,5 @@
 <?php
-session_start(); // Start the session
+session_start(); 
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -47,12 +47,12 @@ session_start(); // Start the session
                 Have a question, feedback, or need assistance? Fill out the form below and we'll get back to you!
             </p>
             <?php
-            // Display success message
+            //success message
             if (isset($_SESSION['success_message'])) {
                 echo '<p class="success-message-display">' . htmlspecialchars($_SESSION['success_message']) . '</p>';
-                unset($_SESSION['success_message']); // Clear the message
+                unset($_SESSION['success_message']);
             }
-            // Display error messages
+            //error messages
             if (isset($_SESSION['errors']) && !empty($_SESSION['errors'])) {
                 echo '<div class="error-message-display">';
                 echo '<ul>';
@@ -61,7 +61,7 @@ session_start(); // Start the session
                 }
                 echo '</ul>';
                 echo '</div>';
-                unset($_SESSION['errors']); // Clear the errors
+                unset($_SESSION['errors']); 
             }
             ?>
             <form id="contactForm" action="contact_process.php" method="POST">

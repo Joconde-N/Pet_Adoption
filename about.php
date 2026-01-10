@@ -7,23 +7,22 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        /* Internal CSS for About Us page specific styling */
         .about-page .content-section h2 {
-            text-align: center; /* Center the section titles */
-            margin-bottom: 30px; /* Space below titles */
+            text-align: center; 
+            margin-bottom: 30px; 
         }
 
         .about-page .content-section p {
-            margin-bottom: 20px; /* Space below paragraphs */
+            margin-bottom: 20px; 
         }
 
         .about-page .content-section ul {
-            margin-bottom: 30px; /* Space below lists */
+            margin-bottom: 30px;
         }
 
         .team-member img {
-            display: block; /* Make image a block element to apply margin auto */
-            margin: 0 auto 20px; /* Center image and add space below */
+            display: block; 
+            margin: 0 auto 20px; 
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid var(--primary-color);
@@ -32,23 +31,22 @@
         }
 
         .team-member h3 {
-            text-align: center; /* Center team member names */
-            margin-bottom: 5px; /* Space below name */
+            text-align: center; 
+            margin-bottom: 5px; 
         }
 
         .team-member p {
-            text-align: center; /* Center team member roles/bios */
-            margin-bottom: 10px; /* Space below paragraphs in team member card */
+            text-align: center; 
+            margin-bottom: 10px; 
         }
 
         .team-member .bio {
-            margin-bottom: 0; /* No extra margin for the last paragraph in the card */
+            margin-bottom: 0; 
         }
 
-        /* Adjustments for team grid spacing */
         .team-grid {
-            margin-top: 40px; /* More space above the team grid */
-            margin-bottom: 40px; /* More space below the team grid */
+            margin-top: 40px; 
+            margin-bottom: 40px; 
         }
     </style>
 </head>
